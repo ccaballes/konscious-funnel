@@ -181,7 +181,7 @@
   th { color: var(--text-muted); font-weight: 600; font-size: 12px; cursor: pointer; user-select: none; }
   th[aria-sort]::after { content: " \25BE"; }
   th[aria-sort="ascending"]::after { content: " \25B4"; }
-  td .was { display: block; color: var(--text-muted); font-size: 11px; }
+  td .was, th .was { display: block; color: var(--text-muted); font-size: 11px; }
   tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--border); }
   td.content { max-width: 340px; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
   td.content.wrap { white-space: normal; max-width: none; min-width: 240px; overflow-wrap: anywhere; }
@@ -440,16 +440,25 @@
     <!-- MTD Revenue Report: a one-off report typed in by hand from the Konscious PnL workbook. The numbers live in
          REVENUE (script below); the text here is written for them, so update both together. -->
     <div id="view-revenue" hidden>
-      <p class="note" style="margin:0 0 16px">Revenue: Nov 1 to 22 vs Oct 1 to 22 (22 days each), from the PnL Summary and C100 tabs. Spend is filled in through Nov 19, so ad spend and Akka compare Nov 1 to 19 vs Oct 1 to 19. Nov 1 to 22 has one more weekend day than Oct 1 to 22 (7 vs 6), including one more Sunday (4 vs 3).</p>
+      <p class="note" style="margin:0 0 16px">Dec 1 to 6 vs Nov 1 to 6 (6 days each), from the PnL Summary tab. Spend is filled in for every one of those days, so revenue and spend cover the same dates. Dec 7 is left out: so far it has only Shopify and Stripe. Dec 1 to 6 runs Tuesday to Sunday and Nov 1 to 6 Sunday to Friday, so December has a Saturday where November had a Monday. Payments revenue is the sheet's TOTAL REV (Stripe + Braintree/PayPal); revenue per $1 of ad spend is the sheet's Media ROI.</p>
       <section class="card report callout" style="margin-bottom:16px">
         <h2>Bottom line</h2>
-        <p>Three weeks in, GA revenue is <b>up 7.8%</b> and C100 is <b>up 12.2%</b> versus the same days in October. Facebook is still the engine (<b>+38.1%</b>) while Google is down (<b>-21.9%</b>), but Facebook's lead shrank to +13.1% in the third week. Email turned around (<b>+79.4%</b> in the third week). The weak spot is Akka: its ad spend is up 10.5% while its revenue is flat (+1.3%), so each $1 of Akka spend now brings back <b>$1.45</b>, down from $1.59. The sheet's own Akka ROAS (2.62) hides this because it leaves Skyhouse out.</p>
+        <p>December is running about <b>22% below the start of November</b>: $2.43M in payments for Dec 1 to 6 vs $3.10M for Nov 1 to 6. This is a spend story, not a demand story. Ad spend is down <b>23.5%</b>, and each $1 of spend still brings back <b>$1.54</b> in payments, the same as November as a whole. The cut started in Black Friday week (about 24% less spend per day from Nov 23), revenue followed it down, and December is now running slightly above that week (+3.5% a day). The one drop that spend does not explain is <b>email, down 41%</b>: it went quiet in Black Friday week and has not come back.</p>
       </section>
       <div class="tiles" id="rev-tiles"></div>
       <div class="big-grid">
+        <section class="card" id="rev-chart-pay"></section>
+        <section class="card" id="rev-chart-spend"></section>
+      </div>
+      <section class="card" style="margin-bottom:16px">
+        <h2>Spend, revenue and email, per day</h2>
+        <p class="note">Daily average for each stretch, so stretches of different length compare fairly. Spend was cut from Nov 23 (Black Friday week) and payments revenue followed, so revenue per $1 of spend stayed level. Under each later stretch: the change vs Nov 1 to 22.</p>
+        <div class="scroll"><table class="static" id="rev-periods"></table></div>
+      </section>
+      <div class="big-grid">
         <section class="card">
           <h2>Where the GA change came from</h2>
-          <p class="note">Change in GA4 revenue by channel, Nov 1 to 22 vs Oct 1 to 22. Lavender bars grew, coral bars shrank. Hover a bar for both months.</p>
+          <p class="note">Change in GA4 revenue by channel, Dec 1 to 6 vs Nov 1 to 6. Lavender bars grew, coral bars shrank. Hover a bar for both months.</p>
           <div class="bars" id="rev-bars" style="grid-template-columns:minmax(100px, 150px) 1fr 84px"></div>
           <p class="note" id="rev-net" style="margin:12px 0 0"></p>
         </section>
@@ -459,47 +468,51 @@
           <div id="rev-share"></div>
         </section>
       </div>
-      <section class="card" style="margin-bottom:16px">
+      <section class="card" id="c100-card" style="margin-bottom:16px">
         <h2>C100 by brand</h2>
-        <p class="note">Change in C100 revenue per brand, Nov 1 to 22 vs Oct 1 to 22. Lavender bars grew, coral bars shrank. Hover a bar for both months. Helix had no C100 sales in either window.</p>
+        <p class="note">Change in C100 revenue per brand. Lavender bars grew, coral bars shrank. Hover a bar for both months.</p>
         <div class="bars" id="c100-bars" style="grid-template-columns:minmax(80px, 120px) 1fr 84px"></div>
         <p class="note" id="c100-net" style="margin:12px 0 0"></p>
       </section>
       <section class="card" style="margin-bottom:16px">
-        <h2>Week by week</h2>
-        <p class="note">Each cell is the change vs the same days in October, with November's amount first. Spend is filled in through Nov 19, so the last spend column is days 16 to 19.</p>
-        <div class="scroll"><table class="static" id="rev-weeks"></table></div>
+        <h2>Facebook and Google: ad spend vs GA revenue</h2>
+        <p class="note">Dec 1 to 6 vs Nov 1 to 6. Ad spend adds up PnL Summary's spend columns by platform: every Facebook line (TNT, Hayes, Skyhouse, Michael, Sarah and so on) and every Google and YouTube line. Each platform's GA revenue moved with its own budget.</p>
+        <div class="scroll"><table class="static" id="rev-platforms"></table></div>
       </section>
       <section class="card" style="margin-bottom:16px">
         <h2>Akka: ad spend vs revenue</h2>
-        <p class="note">Nov 1 to 19 vs Oct 1 to 19, the days spend is filled in. All Akka spend adds up every Akka spend column in PnL Summary (TNT, Native, Skyhouse, Michael, Sarah, Akka Taboola and so on). Akka revenue is PnL Summary's Akka Rev, all channels. The last row is the sheet's own ROAS column, which divides Akka Rev by TNT Akka FB and Akka Google only.</p>
+        <p class="note">Dec 1 to 6 vs Nov 1 to 6. All Akka spend adds up every Akka spend column in PnL Summary (TNT Akka FB and Akka Google, Skyhouse, Michael, Sarah, Akka Perform media, ROI Akka Taboola and so on). Akka revenue is PnL Summary's Akka Rev, all channels. The last row is the sheet's own ROAS column, which divides Akka Rev by TNT Akka FB and Akka Google only.</p>
         <div class="scroll"><table class="static" id="akka-table"></table></div>
       </section>
       <section class="card report" style="margin-bottom:16px">
         <h2>Key takeaways</h2>
         <ol>
-          <li><h3>Facebook is still carrying the month, but its lead is shrinking.</h3>
-            <p>Facebook GA revenue is up <b>$973K (+38.1%)</b> and Google is down <b>$542K (-21.9%)</b>. Facebook is now <b>47.6%</b> of GA revenue (was 37.1%) and Google 26.1% (was 36.0%). Ad spend moved the same way (Facebook <b>+33%</b>, Google <b>-20%</b> over Nov 1 to 19), so this is budget moving from Google to Facebook, not a tracking problem. Week by week, Facebook's gain went from +52.6% and +51.6% to <b>+13.1%</b> in days 16 to 22. October raised its Facebook spend in its third week (about $187K a day, up from $150K), and November is spending about the same ($196K a day), so the easy comparison is over.</p></li>
-          <li><h3>C100 is up 12.2%, but it is still all Emma, and the third week dipped.</h3>
-            <p>C100 is up <b>$90K</b>. Emma alone is up <b>$94K (+23.0%)</b>, more than the whole gain: without Emma, C100 is <b>down 1.3%</b>. Seneca (+64.6%), Synocell (+33.4%) and Vital BP (+9.1%) grew from small bases. Akka is the biggest drop, <b>down $19K (-14.0%)</b>. The growth fell from +22.4% at day 15 to +12.2% now because days 16 to 22 were <b>down 5.6%</b> (Oct 21 and 22 were two of October's best days, $66K and $70K). At this pace November finishes around <b>$1.13M</b> (a week ago the pace was $1.15M), just above August ($1.11M) and October ($1.06M), before Black Friday (Nov 27) and Cyber Monday (Nov 30).</p></li>
-          <li><h3>Email turned around in the third week.</h3>
-            <p>Email was down 2.3% in days 1 to 8 and 12.5% in days 9 to 15, then <b>up 79.4%</b> in days 16 to 22 ($204K vs $114K). It is now <b>up 17.8% ($69K)</b> for the month. The timing fits early holiday sends; confirm with the email team before counting on it. GA total growth picked up with it: +7.6%, +6.4%, then <b>+9.5%</b>.</p></li>
-          <li><h3>Akka: more spend, flat revenue, and the sheet's ROAS hides it.</h3>
-            <p>Over Nov 1 to 19, all Akka ad spend is up <b>$108K (+10.5%)</b> while Akka revenue (all channels) is up only <b>$22K (+1.3%)</b>. Each $1 of Akka spend now brings back <b>$1.45</b>, down from $1.59. Skyhouse is now <b>29.5%</b> of Akka spend (was 2.7%) and Akka PDP FB went from $35K to $124K, while TNT Akka FB and Akka Google were cut. The sheet's Akka ROAS column counts only those last two lines, so it shows <b>2.62, up from 1.81</b>: it looks like Akka got more efficient when it got less efficient. Skyhouse has been scaled back lately (about $7K a day on Nov 16 to 19, vs about $13K a day on Nov 3 to 15). One caveat: this depends on Skyhouse's Nov 1 and 2 spend (see checks).</p></li>
+          <li><h3>Revenue moved with ad spend, one for one.</h3>
+            <p>Per day, ad spend went from <b>$336K</b> (Nov 1 to 22) to <b>$255K</b> (Nov 23 to 30) to <b>$262K</b> (Dec 1 to 6). Payments revenue moved with it: <b>$518K, $391K and $405K</b> a day. Revenue per $1 of spend barely moved: $1.54, $1.53, $1.54. So the business is not getting weaker per dollar; it is smaller because it is spending less. What is left after ad spend (before product costs, fees and refunds) shrank with it: <b>$143K a day</b> now vs $182K over Nov 1 to 22. Whether to spend more is a call on margins and on whether $1.54 holds at a higher budget (it did through Nov 22, at $336K a day).</p></li>
+          <li><h3>Facebook took most of the cut; Google barely changed.</h3>
+            <p>Against Nov 1 to 6, Facebook ad spend is down <b>31.6%</b> ($834K vs $1.22M) and Facebook GA revenue <b>34.8%</b> ($699K vs $1.07M). Google ad spend is down only <b>8.9%</b> and Google GA revenue <b>9.5%</b>. Facebook is now 46.5% of GA revenue (was 52.8%) and Google 35.0% (was 28.6%). Coming out of Black Friday week, Facebook is picking up: its GA revenue is up 11.7% on Nov 25 to 30 while its spend is down 2.5%.</p></li>
+          <li><h3>Email is the real drop, and it started in Black Friday week.</h3>
+            <p>Email GA revenue averaged <b>$22.2K a day</b> over Nov 1 to 22, then <b>$11.8K</b> over Nov 23 to 30 and <b>$9.7K</b> in December, down 56.5%. Thanksgiving (Nov 26) and Black Friday (Nov 27) brought in about $5K each, on days that are usually big for email. Email does not run on ad spend, so the spend cut does not explain it. It picked up on Dec 5 and 6 ($14K and $17K). Check what was sent in Black Friday week and whether email links still carry their tracking tags; the Email: Shopify vs Samcart page shows whether the email platforms saw the same drop.</p></li>
+          <li><h3>Akka: half the spend, a better return, and the sheet's ROAS points the wrong way again.</h3>
+            <p>All Akka ad spend is down <b>52.3%</b> ($207K vs $434K) and Akka revenue <b>46.5%</b> ($321K vs $600K), so each $1 of Akka spend now brings back <b>$1.55</b>, up from $1.38 and the same as Nov 25 to 30. Skyhouse was cut by two thirds ($63K vs $185K) and is now 30.6% of Akka spend (was 42.6%). The sheet's Akka ROAS shows the opposite, <b>2.47, down from 2.94</b>, because it still leaves Skyhouse out: in November it made Akka look better than it was, now it makes it look worse. Part of the drop is Nov 1 and 2, which were unusually big (Akka revenue $197K and $134K, Skyhouse spend $80K and $61K).</p></li>
+          <li><h3>November finished level with October; C100 held up.</h3>
+            <p>Over the same 30 days, November's GA total was <b>-1.3%</b> on October and payments <b>-2.4%</b>, after GA was 8.7% ahead at day 22 (on today's numbers). The last 8 days ran 32% below the first 22 per day, in step with the spend cut, and Black Friday and Cyber Monday did not lift revenue (see the daily charts). C100 finished at <b>$1.15M</b>, +11.2% on Oct 1 to 30 and above the $1.13M pace from the last report. In December, C100 is <b>$37.5K a day</b>, level with Nov 1 to 22 ($37.7K): it is down 7.5% on Nov 1 to 6 only because those were strong days.</p></li>
         </ol>
       </section>
       <section class="card" style="margin-bottom:16px">
         <h2>Summary table</h2>
-        <p class="note">Month to date, day 1 to 22 of each month. Skyhouse and Akka spend are in the Akka table above (day 1 to 19).</p>
+        <p class="note">Dec 1 to 6 vs Nov 1 to 6. C100 by brand is left out: the C100 tab wasn't included with this update.</p>
         <div class="scroll"><table class="static" id="rev-table"></table></div>
       </section>
       <section class="card report">
         <h2>Checks before sharing widely</h2>
         <ol>
-          <li><b>Fix or relabel the Akka ROAS column in PnL Summary.</b> It divides Akka Rev by TNT Akka FB and Akka Google only, so it leaves out Skyhouse, Akka PDP FB, Michael, Sarah and Akka Taboola: <b>$508K</b> of Nov 1 to 19 Akka spend (45%). Anyone reading 2.62 will draw the wrong conclusion.</li>
-          <li><b>Confirm Skyhouse's Nov 1 and Nov 2 spend</b> ($79.6K and $60.7K vs about $13K on a normal day). Together they are 42% of November's Skyhouse spend through Nov 19. If they are really about $13K each, Akka spend is about $115K lower and Akka brings back about <b>$1.62</b> per $1, level with October's $1.59 instead of below it.</li>
-          <li><b>Fill in Nov 20 to 22.</b> The spend columns stop at Nov 19 (Skyhouse has Nov 20), and Akka Rev and Braintree + PayPal are blank for Nov 20 to 22, which is why Payments - CRM turns negative on those days. October's Skyhouse monthly cell also still leaves out Oct 1 ($83,411 vs $88,482 from the daily rows); November's is now right.</li>
-          <li><b>GA total still jumps outside Google, Facebook and Email on most Sundays.</b> That "other" part is about 14% of a normal day, but it was 26% to 41% on 6 of the 8 Sundays since Oct 4, and on a few weekdays (Oct 12, Nov 10, Nov 16). Nov 22 had no jump (14%); check that day's total is final. Over the whole window "other" is up only 2.5%, so it does not change the story, but break it down by source: if it is email or Facebook traffic without tracking tags, those channels are bigger than shown.</li>
+          <li><b>Read December from the daily rows, not the MTD Dec row, until Dec 7 is filled in.</b> The month row adds in Dec 7, which so far has only Shopify ($41,141) and Stripe ($94,423). So it shows TOTAL REV $2,521,447, Gross Profit $949,827 and Media ROI 1.60, where Dec 1 to 6 is $2,427,025, $855,405 and 1.54. On the spend side, that month row is still labelled "MTD Nov 2026".</li>
+          <li><b>Check Dec 3's Shopify figure.</b> Payments - CRM is <b>-$35,408 (-10%)</b> that day: Shopify jumped to $407,927 while payments were $372,519. The other December days are +6% to +16%.</li>
+          <li><b>November's GA numbers changed since the Nov 22 report.</b> For Nov 1 to 8, Facebook GA is now $1.46M (was $1.31M), Google $751K (was $687K) and Email $131K (was $120K), while the GA total barely moved ($2.71M vs $2.70M). About $207K moved out of "other" into the named channels, and the Sunday jumps in "other" flagged last time are gone: "other" is now 11% to 17% of GA on every November and December day checked. October's numbers did not change, so channel comparisons with October now mix two versions; December vs November looks like for like. Google ad spend for Nov 1 to 8 also reads about $15K lower than in the last report.</li>
+          <li><b>Confirm the email drop with the email team</b> (what went out in Black Friday week, and whether links still carry UTM tags) before treating it as lost revenue.</li>
+          <li><b>Confirm Skyhouse's Dec 5 spend</b> ($26,733, vs $2.7K to $12K on the other December days). Akka revenue was also December's highest that day ($83.6K), so it may be real. If it was really about $7K, Akka brings back about <b>$1.71</b> per $1 instead of $1.55.</li>
+          <li><b>Fix or relabel the Akka ROAS column in PnL Summary.</b> It divides Akka Rev by TNT Akka FB and Akka Google only, leaving out <b>$77K</b> of Dec 1 to 6 Akka spend (37%), Skyhouse included.</li>
         </ol>
       </section>
     </div>
@@ -962,7 +975,7 @@
     });
   }
   var resizeTimer = null;
-  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { drawMetrics(); drawEmailCharts(); drawRefundCharts(); }, 150); });
+  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { drawMetrics(); drawEmailCharts(); drawRefundCharts(); drawRevenueCharts(); }, 150); });
 
   // ---------- All projects: bars + table ----------
   var METRICS = [
@@ -1617,43 +1630,62 @@
   document.getElementById('cmp-brand').addEventListener('change', function () { platformBrand = this.value; renderCompare(); });
 
   // ---------- MTD Revenue Report ----------
-  // A one-off report typed in by hand from the Konscious PnL workbook: C100, GA4 revenue and Skyhouse spend are not on
-  // the dashboard sheet. Changes, shares and totals are worked out from these numbers. The text in #view-revenue is
-  // written for them, so update both together.
+  // A one-off report typed in by hand from the Konscious PnL workbook: GA4 revenue, C100, payments and the spend
+  // columns are not on the dashboard sheet. Changes, shares, per-day rates and totals are worked out from these
+  // numbers. The text in #view-revenue is written for them, so update both together.
   var REVENUE = {
-    windows: ['Oct 1 to 22', 'Nov 1 to 22'],
-    months: ['Oct', 'Nov'],
-    through: 'Nov 22',
+    windows: ['Nov 1 to 6', 'Dec 1 to 6'],
+    months: ['Nov', 'Dec'],
+    through: 'Dec 6',
     // PnL Summary tab, added up from the daily rows: GA Total Rev and Google GA, Facebook GA, Email GA.
-    total: [6880266, 7417059],
-    channels: [['Google', 2476546, 1934463], ['Facebook', 2555399, 3528708], ['Email', 387324, 456135]],
-    // C100 tab, per brand, largest in November first (Helix had none in either window). C100 TOTAL is their sum.
-    c100: [['Emma', 408924, 502914], ['Akka', 137943, 118693], ['Protaflo', 110688, 109057], ['Seneca', 21453, 35322],
-      ['Vital BP', 27751, 30270], ['Synocell', 16066, 21433], ['Sofon', 8180, 6327], ['Elimipure', 4047, 2683], ['KA', 3700, 1949],
-      ['SKS', 300, 250]],
-    // Week by week, [October, November] for days 1-8, 9-15 and 16-22. Spend rows (PnL Summary's spend columns split
-    // into Facebook lines and Google lines) stop at day 19, the last day spend is filled in. [name, weeks, good, kind]
-    weekLabels: ['Days 1 to 8', 'Days 9 to 15', 'Days 16 to 22'],
-    weekRows: [['GA Total Revenue', [[2512081, 2703680], [2269275, 2415155], [2098910, 2298224]], true],
-      ['Google', [[963403, 687473], [754187, 592851], [758956, 654139]], true, 'indent'],
-      ['Facebook', [[859930, 1312586], [776022, 1176083], [919447, 1040039]], true, 'indent'],
-      ['Email', [[122998, 120140], [150355, 131588], [113971, 204407]], true, 'indent'],
-      ['C100', [[245650, 286873], [222301, 285993], [271101, 256032]], true],
-      ['Facebook ad spend', [[1180777, 1656609], [1055848, 1542890], [749347, 783542]], null, 'spend'],
-      ['Google ad spend', [[1242888, 915086], [923666, 769412], [484962, 449069]], null, 'spend']],
-    // PnL Summary tab, Oct 1-19 vs Nov 1-19 (spend is filled in through Nov 19). Skyhouse Akka FB is column DW, added up
-    // from the daily rows. spend: every Akka spend column. revenue: Akka Rev (all channels). sheetSpend: TNT Akka FB +
-    // Akka Google, the only spend the sheet's own Akka ROAS column divides by.
+    total: [2031551, 1503630],
+    channels: [['Google', 581049, 526139], ['Facebook', 1072198, 699146], ['Email', 98926, 58036]],
+    // PnL Summary tab: C100 TOTAL. c100Brands: the C100 tab per brand, [name, last, this], when it is pasted in too
+    // (their sum must equal c100); null hides the C100 by brand card.
+    c100: [243388, 225071],
+    c100Brands: null,
+    // PnL Summary tab: TOTAL REV (Stripe + Braintree/PayPal) and TOTAL SPEND (every spend column).
+    payments: [3104111, 2427025],
+    spend: [2053996, 1571620],
+    // Spend columns added up by platform: every Facebook line (TNT, Hayes, Skyhouse, Michael, Sarah...) and every
+    // Google and YouTube line. The rest of TOTAL SPEND (TikTok, Taboola, Bing, AppLovin, TV, radio...) shows as other.
+    fbSpend: [1220111, 834228],
+    googleSpend: [721021, 656498],
+    // Each day of both months, for the charts: payments revenue and all ad spend.
+    daily: {
+      now: { label: 'Dec 1 to 6', month: 'Dec', payments: [406458, 363773, 372519, 375878, 457393, 451004],
+        spend: [244327, 235761, 232506, 254499, 303261, 301266] },
+      prev: { label: 'Nov 1 to 30', month: 'Nov',
+        payments: [673536, 595289, 476887, 438829, 473565, 446005, 491194, 539237, 488143, 469483, 558074, 536615, 501619, 575248, 603093,
+          541740, 513645, 466929, 488307, 462207, 554781, 502380, 411308, 368306, 385988, 381051, 374207, 382979, 385250, 436844],
+        spend: [447322, 385126, 313609, 319508, 297923, 290508, 286166, 361629, 300192, 316415, 321569, 355169, 349384, 388286, 401315,
+          347610, 322036, 302337, 307949, 297209, 359633, 321186, 253804, 243480, 267005, 253966, 240398, 239369, 275835, 269186] }
+    },
+    // Three stretches: totals and day counts; the table shows each as a daily average. Nov 1 to 22 is the November
+    // month row minus Nov 23 to 30. Rows: [name, totals, good, cell class].
+    periods: {
+      labels: ['Nov 1 to 22', 'Nov 23 to 30', 'Dec 1 to 6'],
+      days: [22, 8, 6],
+      rows: [['All ad spend', [7392080, 2043043, 1571620], null],
+        ['Payments revenue', [11396804, 3125933, 2427025], true],
+        ['GA total revenue', [7478062, 1849129, 1503630], true],
+        ['Google', [2082833, 634120, 526139], true, 'indent'],
+        ['Facebook', [3822909, 840337, 699146], true, 'indent'],
+        ['Email', [489168, 94031, 58036], true, 'indent'],
+        ['C100', [828897, 324007, 225071], true]]
+    },
+    // PnL Summary tab, same windows. skyhouse: Skyhouse Akka FB. spend: every Akka spend column. revenue: Akka Rev
+    // (all channels). sheetSpend: TNT Akka FB + Akka Google, the only spend the sheet's own Akka ROAS column divides by.
     akka: {
-      windows: ['Oct 1 to 19', 'Nov 1 to 19'],
-      skyhouse: [28250, 335458],
-      spend: [1030801, 1139036],
-      revenue: [1634172, 1655713],
-      sheetSpend: [904577, 631303]
+      windows: ['Nov 1 to 6', 'Dec 1 to 6'],
+      skyhouse: [185135, 63327],
+      spend: [434418, 207077],
+      revenue: [600270, 320897],
+      sheetSpend: [204148, 129702]
     }
   };
   function signed(f, v) { return (v > 0 ? '+' : '') + f(v); }
-  function fmtShort(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : '$' + Math.round(v / 1e3) + 'k'; }
+  function fmtShort(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3) + 'k' : '$' + (v / 1e3).toFixed(1) + 'k'; }
   function fmtPerDollar(v) { return v == null ? 'n/a' : (v < 0 ? '-' : '') + '$' + Math.abs(v).toFixed(2); }
 
   // Diverging bars: dollar change per row, biggest gain first. Hover a bar for both windows.
@@ -1687,16 +1719,42 @@
           '<td>' + r.fmt(r.v[0]) + '</td><td>' + r.fmt(r.v[1]) + '</td><td>' + (r.pts ? delta(d, r.good, fmtPts) : signed(r.fmt, d)) + '</td><td>' + p + '</td></tr>';
       }).join('') + '</tbody>';
   }
-  // Week-by-week table: one column per week, each cell the % change with both amounts under it.
-  function weekTable(el, labels, rows) {
-    el.innerHTML = '<thead><tr><th>Metric</th>' + labels.map(function (l) { return '<th>' + esc(l) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      rows.map(function (r) {
-        return '<tr><td' + (r[3] === 'indent' ? ' class="indent"' : '') + '>' + esc(r[0]) + '</td>' + r[1].map(function (v, i) {
-          var last = r[3] === 'spend' && i === r[1].length - 1;
-          return '<td>' + delta(v[1] / v[0] - 1, r[2]) + '<span class="was">' + fmtShort(v[1]) + ' vs ' + fmtShort(v[0]) +
-            (last ? ' (days 16 to 19)' : '') + '</span></td>';
-        }).join('') + '</tr>';
-      }).join('') + '</tbody>';
+  // Per-day table: one column per stretch, each cell the daily average; later cells also show the change vs the
+  // first stretch. Rows: { name, v: [per day...], fmt, good, cls }.
+  function periodTable(el, labels, days, rows) {
+    el.innerHTML = '<thead><tr><th>Per day</th>' + labels.map(function (l, i) {
+      return '<th>' + esc(l) + '<span class="was">' + days[i] + ' days</span></th>';
+    }).join('') + '</tr></thead><tbody>' + rows.map(function (r) {
+      return '<tr><td' + (r.cls ? ' class="' + r.cls + '"' : '') + '>' + esc(r.name) + '</td>' + r.v.map(function (v, i) {
+        return '<td>' + r.fmt(v) + (i ? '<span class="was">' + delta(v / r.v[0] - 1, r.good) + '</span>' : '') + '</td>';
+      }).join('') + '</tr>';
+    }).join('') + '</tbody>';
+  }
+
+  // Daily charts: December's days over November's, by day of the month, one card each for payments and spend
+  // (two measures, so two charts rather than two axes). Redrawn on resize.
+  function drawRevenueCharts() {
+    if (busy || view !== 'revenue') return;
+    var d = REVENUE.daily, n = d.prev.payments.length, labels = [];
+    for (var i = 1; i <= n; i++) labels.push(String(i));
+    var pad = function (arr) { return labels.map(function (_, k) { return k < arr.length ? arr[k] : null; }); };
+    var sum = function (a) { return a.reduce(function (s, v) { return s + v; }, 0); };
+    var info = { nowLbl: d.now.label, prevLbl: d.prev.label, period: 'daily' };
+    [{ id: 'rev-chart-pay', key: 'payments', label: 'Payments revenue a day', good: true,
+       note: 'Stripe + Braintree/PayPal (the sheet’s TOTAL REV), each day of the month. Black Friday was Nov 27 and Cyber Monday Nov 30.' },
+     { id: 'rev-chart-spend', key: 'spend', label: 'All ad spend a day', good: null,
+       note: 'Every spend column in PnL Summary (the sheet’s TOTAL SPEND), each day of the month. Spend stepped down from Nov 23.' }
+    ].forEach(function (c) {
+      var now = d.now[c.key], same = d.prev[c.key].slice(0, now.length), el = document.getElementById(c.id);
+      el.innerHTML = '<div class="big">' + fmtMoney(sum(now) / now.length) + '</div><div class="kpi-label">' + c.label + ', ' + d.now.label + '</div>' +
+        '<div class="caption">' + delta(sum(now) / sum(same) - 1, c.good) + ' vs ' + fmtMoney(sum(same) / same.length) + ' a day in ' +
+        REVENUE.windows[0] + '</div>' + legendHtml(info, true) +
+        '<div class="ac" style="margin-top:6px"></div><p class="note" style="margin:8px 0 0">' + c.note + '</p>';
+      areaChart(el.querySelector('.ac'), { now: pad(now), prev: d.prev[c.key], labels: labels, nowLbl: info.nowLbl, prevLbl: info.prevLbl,
+        kind: 'money', fmt: fmtMoney, height: 240, title: c.label, change: changeFrom,
+        pointLabel: function (k, w) { return (w ? d.prev.month : d.now.month) + ' ' + labels[k]; },
+        ticks: function (W) { var t = W < 380 ? [1, 10, 20, 30] : [1, 5, 10, 15, 20, 25, 30]; return t.filter(function (x) { return x <= n; }).map(function (x) { return x - 1; }); } });
+    });
   }
 
   function renderRevenue() {
@@ -1706,32 +1764,47 @@
     var chg = function (v) { return v[1] - v[0]; }, pct = function (v) { return v[0] ? v[1] / v[0] - 1 : null; };
     var both = function (f) { return [f(0), f(1)]; };
     var sumOf = function (list) { return both(function (i) { return list.reduce(function (s, c) { return s + c[i + 1]; }, 0); }); };
-    var core = sumOf(R.channels), c100 = sumOf(R.c100);
-    var brands = R.c100.map(function (c) { return { name: c[0], v: [c[1], c[2]], good: true }; });
+    var core = sumOf(R.channels), c100 = R.c100;
+    var brands = (R.c100Brands || []).map(function (c) { return { name: c[0], v: [c[1], c[2]], good: true }; });
     var chans = R.channels.map(function (c) { return { name: c[0], v: [c[1], c[2]], good: true }; });
     var share = function (c, i) { return c.v[i] / R.total[i]; };
-    var perDollar = both(function (i) { return A.revenue[i] / A.spend[i]; });
-    var spendDays = ' &middot; days 1 to 19';
+    var perDollar = both(function (i) { return R.payments[i] / R.spend[i]; });
+    var afterSpend = both(function (i) { return R.payments[i] - R.spend[i]; });
 
     document.getElementById('rev-tiles').innerHTML = [
-      { label: 'GA Total Revenue', v: R.total, fmt: fmtMoney, good: true },
-      { label: 'C100', v: c100, fmt: fmtMoney, good: true },
-      { label: 'Akka revenue per $1 of Akka ad spend', v: perDollar, fmt: fmtPerDollar, good: true, note: 'days 1 to 19' },
-      { label: 'Skyhouse Akka spend (not revenue)', v: A.skyhouse, fmt: fmtMoney, good: null,
-        note: 'about ' + Math.round(A.skyhouse[1] / A.skyhouse[0]) + 'x' + spendDays }
+      { label: 'Payments revenue', v: R.payments, fmt: fmtMoney, good: true, note: 'Stripe + Braintree/PayPal' },
+      { label: 'All ad spend', v: R.spend, fmt: fmtMoney, good: null },
+      { label: 'Payments per $1 of ad spend', v: perDollar, fmt: fmtPerDollar, good: true, note: 'the sheet’s Media ROI' },
+      { label: 'GA total revenue', v: R.total, fmt: fmtMoney, good: true },
+      { label: 'C100', v: c100, fmt: fmtMoney, good: true }
     ].map(function (t) {
       return '<article class="card kpi"><div class="big">' + t.fmt(t.v[1]) + '</div><div class="kpi-label">' + t.label + '</div>' +
         '<div class="caption">' + delta(pct(t.v), t.good) + ' vs ' + t.fmt(t.v[0]) + ' in ' + R.months[0] + (t.note ? ' &middot; ' + t.note : '') + '</div></article>';
     }).join('');
 
+    drawRevenueCharts();
+
+    // Per-day table: each stretch's total over its days; payments per $1 is payments over spend for the stretch.
+    var P = R.periods, pick = function (name) { return P.rows.filter(function (r) { return r[0] === name; })[0][1]; };
+    var pSpend = pick('All ad spend'), pPay = pick('Payments revenue');
+    var lines = P.rows.map(function (r) {
+      return { name: r[0], v: r[1].map(function (v, i) { return v / P.days[i]; }), fmt: fmtShort, good: r[2], cls: r[3] };
+    });
+    lines.splice(2, 0, { name: 'Payments per $1 of ad spend', v: pPay.map(function (v, i) { return v / pSpend[i]; }), fmt: fmtPerDollar, good: true });
+    periodTable(document.getElementById('rev-periods'), P.labels, P.days, lines);
+
     changeBars(document.getElementById('rev-bars'), chans, w);
     document.getElementById('rev-net').textContent = 'Net change in GA Total Revenue: ' + signed(fmtMoney, chg(R.total)) +
       ' (' + fmtPct(pct(R.total)) + ').';
 
-    changeBars(document.getElementById('c100-bars'), brands, w);
-    var top = brands.slice().sort(function (a, b) { return chg(b.v) - chg(a.v); })[0];
-    document.getElementById('c100-net').textContent = 'Net change in C100: ' + signed(fmtMoney, chg(c100)) + ' (' + fmtPct(pct(c100)) + '). ' +
-      top.name + ' alone: ' + signed(fmtMoney, chg(top.v)) + '.';
+    // C100 by brand only when the C100 tab was pasted in with this update.
+    document.getElementById('c100-card').hidden = !brands.length;
+    if (brands.length) {
+      changeBars(document.getElementById('c100-bars'), brands, w);
+      var top = brands.slice().sort(function (a, b) { return chg(b.v) - chg(a.v); })[0];
+      document.getElementById('c100-net').textContent = 'Net change in C100: ' + signed(fmtMoney, chg(c100)) + ' (' + fmtPct(pct(c100)) + '). ' +
+        top.name + ' alone: ' + signed(fmtMoney, chg(top.v)) + '.';
+    }
 
     // Share of GA total: this month over last month per channel, largest earlier share first. The three channels
     // don't add up to the GA total; the note says how much they cover.
@@ -1757,7 +1830,16 @@
       h.addEventListener('mouseleave', hideTip);
     });
 
-    weekTable(document.getElementById('rev-weeks'), R.weekLabels, R.weekRows);
+    // Facebook and Google: each platform's ad spend next to its GA revenue; other spend is the rest of TOTAL SPEND.
+    var gaOf = function (name) { return R.channels.filter(function (c) { return c[0] === name; })[0].slice(1); };
+    revTable(document.getElementById('rev-platforms'), w, [
+      { name: 'Facebook ad spend', v: R.fbSpend, fmt: fmtMoney, good: null },
+      { name: 'Facebook GA revenue', v: gaOf('Facebook'), fmt: fmtMoney, good: true, cls: 'indent' },
+      { name: 'Google ad spend', v: R.googleSpend, fmt: fmtMoney, good: null },
+      { name: 'Google GA revenue', v: gaOf('Google'), fmt: fmtMoney, good: true, cls: 'indent' },
+      { name: 'Other ad spend (TikTok, Taboola, Bing, AppLovin, TV, radio...)', v: both(function (i) { return R.spend[i] - R.fbSpend[i] - R.googleSpend[i]; }),
+        fmt: fmtMoney, good: null, row: 'subtotal' }
+    ]);
 
     // Akka: Skyhouse and the rest of Akka spend, all Akka spend, Akka revenue, the return per $1 on all of it, and the
     // sheet's own ROAS (which divides by TNT Akka FB + Akka Google only) for contrast.
@@ -1767,13 +1849,19 @@
       { name: 'All Akka ad spend', v: A.spend, fmt: fmtMoney, good: null },
       { name: 'Skyhouse share of Akka spend', v: both(function (i) { return A.skyhouse[i] / A.spend[i]; }), fmt: fmtRate, good: null, pts: true },
       { name: 'Akka revenue (all channels)', v: A.revenue, fmt: fmtMoney, good: true },
-      { name: 'Akka revenue per $1 of all Akka spend', v: perDollar, fmt: fmtPerDollar, good: true },
+      { name: 'Akka revenue per $1 of all Akka spend', v: both(function (i) { return A.revenue[i] / A.spend[i]; }), fmt: fmtPerDollar, good: true },
       { name: "Sheet's Akka ROAS (TNT Akka FB + Akka Google only)", v: both(function (i) { return A.revenue[i] / A.sheetSpend[i]; }),
         fmt: fmtRoas, good: null, row: 'subtotal' }
     ]);
 
-    // Summary table: C100 and its brands, GA total and its three channels (indented), then the channels combined.
-    revTable(document.getElementById('rev-table'), w, [{ name: 'C100', v: c100, fmt: fmtMoney, good: true }]
+    // Summary table: payments, spend and what is left; C100 (and its brands when pasted); GA total and its three
+    // channels (indented), then the channels combined.
+    revTable(document.getElementById('rev-table'), w, [
+      { name: 'Payments revenue (Stripe + Braintree/PayPal)', v: R.payments, fmt: fmtMoney, good: true },
+      { name: 'All ad spend', v: R.spend, fmt: fmtMoney, good: null },
+      { name: 'Payments per $1 of ad spend', v: perDollar, fmt: fmtPerDollar, good: true },
+      { name: 'Payments minus ad spend (the sheet’s Gross Profit)', v: afterSpend, fmt: fmtMoney, good: true, row: 'subtotal' },
+      { name: 'C100', v: c100, fmt: fmtMoney, good: true }]
       .concat(brands.map(function (b) { return { name: b.name, v: b.v, fmt: fmtMoney, good: true, cls: 'indent' }; }))
       .concat([{ name: 'GA Total Revenue', v: R.total, fmt: fmtMoney, good: true }])
       .concat(chans.map(function (c) { return { name: c.name, v: c.v, fmt: fmtMoney, good: true, cls: 'indent' }; }))
