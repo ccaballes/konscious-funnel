@@ -104,18 +104,20 @@ After that, every notebook run refreshes the numbers; just reload the page.
   Running total switch (Month to date for Refund rate). Then a table of every account, month to date; click an account to
   show it in the charts. Daily only, so the Daily / Monthly / Quarterly / Yearly switch is hidden on this page. A note above
   the charts says when last month isn't uploaded yet or the two windows cover a different number of days.
-- **MTD Revenue Report**: `?view=revenue`. December vs November, day 1 to 13, typed in from the Konscious PnL workbook's
-  `PnL Summary` tab: payments revenue (TOTAL REV, Stripe + Braintree/PayPal), all ad spend (TOTAL SPEND) and payments per
-  $1 of spend (Media ROI), C100 TOTAL and GA4 revenue (GA Total Rev, Google GA, Facebook GA, Email GA), plus Facebook and
-  Google ad spend (the spend columns split into Facebook lines and Google lines) and Akka (Skyhouse Akka FB, all Akka
-  spend, Akka Rev and the revenue per $1 of all Akka spend, next to the sheet's own Akka ROAS, which counts TNT Akka FB and
-  Akka Google only). Bottom line, five headline cards, daily charts of payments revenue and ad spend (each day of December
-  over each day of November), a per-day table for Nov 1 to 22, Nov 23 to 30, Dec 1 to 6 and Dec 7 to 13, the dollar change per GA
-  channel, each channel's share of GA revenue, the Facebook and Google table, the Akka table, the key takeaways, a summary
-  table and the checks to run before sharing. The C100 by brand card shows only when the `C100` tab's per-brand numbers
-  are typed in too (`c100Brands`); it is hidden for this update. The numbers are typed into `REVENUE` in `Index.html`
-  (changes, shares, per-day rates and totals are worked out from them). The takeaway text is written for these numbers,
-  so update both together.
+- **MTD Revenue Report**: `?view=revenue`. December vs November, typed in from the Konscious PnL workbook's `PnL Summary`
+  tab. It leads with GA channels and C100, day 1 to 20: Google GA, Facebook GA, Email GA and C100 TOTAL, with five
+  headline cards, daily charts of the three channels together and of C100 (each day of December over each day of
+  November), a per-day table for Nov 1 to 22, Nov 23 to 30 and the three December weeks, the dollar change per channel,
+  each channel's share of the three combined, the key takeaways and a summary table. The money side keeps its own dates
+  (`REVENUE.money`, day 1 to 16 for this update, as far as the sheet has payments and spend): payments revenue (TOTAL
+  REV, Stripe + Braintree/PayPal), all ad spend (TOTAL SPEND), payments per $1 of spend (Media ROI), GA Total Rev, and
+  Facebook and Google ad spend (the spend columns split into Facebook lines and Google lines) next to their GA revenue.
+  Akka has its own dates too (`REVENUE.akka`, Dec 1 to 13 for this update, because the sheet's December Akka Rev cells
+  are broken): Skyhouse Akka FB, all Akka spend, Akka Rev and the revenue per $1 of all Akka spend, next to the sheet's
+  own Akka ROAS, which counts TNT Akka FB and Akka Google only. Then the checks to run before sharing. The C100 by brand
+  card shows only when the `C100` tab's per-brand numbers are typed in too (`c100Brands`); it is hidden for this update.
+  The numbers are typed into `REVENUE` in `Index.html` (changes, shares, per-day rates and totals are worked out from
+  them). The takeaway text is written for these numbers, so update both together.
 
 ## Loading speed
 
