@@ -440,10 +440,10 @@
     <!-- MTD Revenue Report: a one-off report typed in by hand from the Konscious PnL workbook. The numbers live in
          REVENUE (script below); the text here is written for them, so update both together. -->
     <div id="view-revenue" hidden>
-      <p class="note" style="margin:0 0 16px">GA channels (Google, Facebook, Email) and C100: Dec 1 to 20 vs Nov 1 to 20, from the PnL Summary tab. Dec 20's GA numbers look only partly loaded (see the checks), which makes December look a little worse than it is. Payments, ad spend and GA total are only filled in through Dec 16, so the money tables further down use Dec 1 to 16 vs Nov 1 to 16, and the Akka table Dec 1 to 13. Dec 1 to 20 runs Tuesday to Sunday and Nov 1 to 20 Sunday to Friday, so December has an extra Saturday where November has an extra Monday.</p>
+      <p class="note" style="margin:0 0 16px">GA channels (Google, Facebook, Email) and C100: Dec 1 to 27 vs Nov 1 to 27, from the PnL Summary tab. Ad spend, GA total and Akka are also filled in through Dec 27 and use the same dates. Dec 28 is only partly in, so it is left out. Payments are only filled in through Dec 23, and Dec 21 looks half loaded, so the payments table further down uses Dec 1 to 20 vs Nov 1 to 20. Both 27-day windows have the same number of each weekday, except that December has one more Saturday and one fewer Monday. November's window includes Black Friday; December's includes Christmas.</p>
       <section class="card report callout" style="margin-bottom:16px">
         <h2>Bottom line</h2>
-        <p>Through Dec 20, Google, Facebook and Email GA revenue is <b>26.5% below Nov 1 to 20</b> ($4.26M vs $5.80M), and <b>three quarters of that drop is Facebook</b>, whose ad budget was cut by about a third. That is not normal for December: over the same days last year, the three channels fell only 3.6%. Email's drop (-36.1%) is the exception, since it fell just as much last year, and it is climbing back. <b>C100 is up 11.2%</b>, with its best week of the year (Dec 9 to 15). The new worry is <b>Google</b>: from Dec 14 to 17 its GA revenue fell 13.6% a day on only 5.2% less spend. Dec 20's GA looks only partly loaded; through Dec 19, the three channels are down 25.7%.</p>
+        <p>Through Dec 27, Google, Facebook and Email GA revenue is <b>18.7% below Nov 1 to 27</b> ($5.99M vs $7.36M). <b>About 70% of that drop is Facebook</b>, and it follows the budget: Facebook ad spend is down 23.9% and its GA revenue 22.2%. That is not normal for December: last year the three channels grew 2.7% from November to December, with spend up 9.6%. This year spend is down 16.8%. <b>C100 is up 5.6%</b>, though a slow Christmas week cut that from +12.3% through Dec 20. The new story is <b>Dec 26 and 27</b>: spend jumped to about $393K a day and the three channels brought in $335K a day, 45% more than the weekend before. Facebook made good use of the extra money ($0.97 of GA back per $1), Google did not ($0.70).</p>
       </section>
       <div class="tiles" id="rev-tiles"></div>
       <div class="big-grid">
@@ -452,19 +452,19 @@
       </div>
       <section class="card" style="margin-bottom:16px">
         <h2>GA channels and C100, per day</h2>
-        <p class="note">Daily average for each stretch, so stretches of different length compare fairly. Under each later stretch: the change vs Nov 1 to 22. Dec 14 to 20 includes Dec 20, which looks only partly loaded; without it, the three channels averaged $208K a day that week.</p>
+        <p class="note">Daily average for each stretch, so stretches of different length compare fairly. Under each later stretch: the change vs Nov 1 to 22, before Black Friday week. Christmas week is split in two: Dec 21 to 25 (Monday to Christmas Day) and Dec 26 to 27, a weekend with a big spend push. Weekends run higher, so compare Dec 26 to 27 with Dec 19 to 20, the weekend before: the three channels were up 45% on 41% more spend.</p>
         <div class="scroll"><table class="static" id="rev-periods"></table></div>
       </section>
       <div class="big-grid">
         <section class="card">
           <h2>Where the GA change came from</h2>
-          <p class="note">Change in GA4 revenue by channel, Dec 1 to 20 vs Nov 1 to 20. Lavender bars grew, coral bars shrank. Hover a bar for both months.</p>
+          <p class="note">Change in GA4 revenue by channel, Dec 1 to 27 vs Nov 1 to 27. Lavender bars grew, coral bars shrank. Hover a bar for both months.</p>
           <div class="bars" id="rev-bars" style="grid-template-columns:minmax(100px, 150px) 1fr 84px"></div>
           <p class="note" id="rev-net" style="margin:12px 0 0"></p>
         </section>
         <section class="card">
           <h2>Channel mix</h2>
-          <p class="note">Each channel's slice of Google + Facebook + Email combined. GA total isn't filled in after Dec 16, so this is not a share of all GA revenue. Hover a row for the dollar amounts.</p>
+          <p class="note">Each channel's slice of Google + Facebook + Email combined. Together the three are 85% of GA Total Revenue in both months. Hover a row for the dollar amounts.</p>
           <div id="rev-share"></div>
         </section>
       </div>
@@ -477,46 +477,48 @@
       <section class="card report" style="margin-bottom:16px">
         <h2>Key takeaways</h2>
         <ol>
-          <li><h3>Three quarters of the GA drop is Facebook, and it follows the budget.</h3>
-            <p>Against Nov 1 to 20, Facebook GA revenue is down <b>32.7%</b> ($2.35M vs $3.49M), which is $1.14M of the $1.54M drop across the three channels. Google is down <b>12.8%</b> and Email <b>36.1%</b>. This is not normal December seasonality: over the same days last year, with ad spend up 6% from November to December, the three channels fell only 3.6%. This year Facebook's ad budget was cut by about a third (-32.5% on Dec 1 to 16), and its GA revenue fell by about the same. Facebook is now 55.1% of the three channels (was 60.2%) and Google 38.5% (was 32.5%).</p></li>
-          <li><h3>New this week: Google weakened.</h3>
-            <p>From Dec 14 to 17, Google GA averaged <b>$77.0K a day</b>, 13.6% below Dec 7 to 13 ($89.1K), while Google ad spend was down only 5.2% ($101K vs $107K a day). So each Google dollar brought back <b>$0.76</b> of GA revenue, down from $0.83, and Dec 17 and 18 ($63K each) were Google's lowest days since at least late September. Facebook held steady over the same days ($0.82 per $1). Google bounced back on Dec 19 ($84.8K), so watch whether that holds, and ask the Google buyers what changed around Dec 14 (bids, paused campaigns, holiday shipping cut-offs?) before adding budget back there.</p></li>
-          <li><h3>Email's drop is mostly seasonal, and it is climbing back.</h3>
-            <p>Email GA is down <b>36.1%</b> on Nov 1 to 20 ($273K vs $427K), but it fell almost as much over the same days last year (-34.2%), so most of this is the November peak wearing off. It is also <b>41% above Dec 1 to 20 last year</b>. Per day it went from $9.7K (Dec 1 to 6) to $13.6K (Dec 7 to 13) and $17.2K (Dec 14 to 20), with <b>$23K to $27K a day on Dec 14 to 16</b>, its best days since Nov 21. Worth asking what went out on Dec 14 to 16, since that is the level to aim for.</p></li>
-          <li><h3>C100 keeps growing, with its best week of the year.</h3>
-            <p>C100 is <b>up 11.2%</b> on Nov 1 to 20 ($881K vs $792K) and <b>53% above Dec 1 to 20 last year</b>. Dec 9 to 15 brought in <b>$382K, its best 7 days of 2026</b>, Dec 10 ($84.7K) is its biggest day of the year, and Dec 14 to 19 averaged $49.1K a day vs about $38K over Nov 1 to 22. Part of this is the season: last year C100 also rose 17.8% from November to December. The comparison also swings on one day: Nov 20 was strong ($49.8K) and Dec 20 is a Sunday ($19.9K), so through Dec 19 C100 is up 16.0%.</p></li>
-          <li><h3>The money side (Dec 1 to 16 only): revenue still moves with ad spend.</h3>
-            <p>On Dec 1 to 16 vs Nov 1 to 16, payments are down <b>21.5%</b> ($6.60M vs $8.41M) and ad spend <b>22.4%</b>, so each $1 of spend still brings back about <b>$1.55</b> (was $1.53). Against the same days last year, payments are up 30.4% but spend is up 48.3%, so what is left after ad spend grew only 7.0%. Payments per $1 has slid from about $1.90 in January and February to $1.55 now, and December's lower budget barely lifted it, so each dollar of revenue costs more in ads than it did mid-year.</p></li>
+          <li><h3>About 70% of the GA drop is Facebook, and it follows the budget.</h3>
+            <p>Against Nov 1 to 27, Facebook GA revenue is down <b>22.2%</b> ($3.37M vs $4.33M), which is $960K of the $1.38M drop across the three channels. Facebook's ad spend fell by about the same (-23.9%), so each Facebook dollar actually brought back a little more (<b>$0.84</b> vs $0.82). This is a budget story, not a Facebook problem, and not normal December seasonality either: over the same days last year, Facebook GA grew 11.2% with its spend up 12.3%. Facebook is now 56.3% of the three channels (was 58.8%) and Google 37.7% (was 33.7%).</p></li>
+          <li><h3>Google is down less, but each Google dollar brings back less.</h3>
+            <p>Google GA is down <b>8.9%</b> ($2.26M vs $2.48M) on only 4.2% less spend, so each Google dollar brought back <b>$0.80</b>, down from $0.85 in November. The slide started around Dec 14: Google returned $0.83 per $1 from Dec 1 to 13 and $0.78 from Dec 14 to 27. In the Dec 26 to 27 push, Google got 47% more money than the weekend before but returned only <b>$0.70 per $1</b>, while Facebook returned $0.97. Before more holiday budget goes to Google, ask the Google buyers which campaigns took the extra money and how they did.</p></li>
+          <li><h3>Christmas week: a lull, then the biggest day since Nov 1.</h3>
+            <p>From Dec 21 to 25, the three channels averaged <b>$190K a day</b>, 11% below Dec 14 to 20, and Christmas Day ($164K) was December's low point. Then ad spend jumped 68% (about <b>$393K a day</b> on Dec 26 and 27, vs $234K over Dec 21 to 25) and the three channels rose to <b>$335K a day</b>. Dec 27 was the biggest day since Nov 1 for Facebook GA, total ad spend and Shopify sales, and Shopify confirms the lift is real: $1.13M over the two days vs $774K the weekend before. Last year the same post-Christmas lift peaked on Dec 28 and 29 and held through Dec 31, so expect a few more strong days before the new year.</p></li>
+          <li><h3>C100 is still up, but Christmas week was slow.</h3>
+            <p>C100 is <b>up 5.6%</b> on Nov 1 to 27 ($1.09M vs $1.03M) and <b>56% above Dec 1 to 27 last year</b>. Through Dec 20 it was up 12.3%, helped by its best 7 days of the year (Dec 9 to 15, $387K). Christmas week cut that lead: Dec 21 to 27 averaged <b>$28.3K a day</b>, 38% below the week before, and Christmas Day ($2,252) was its lowest day of the year. That dip is normal for C100: last year the same week fell 43.5%. Unlike the GA channels, C100 did not bounce on Dec 26 and 27 ($26.6K a day), and it did not last year either.</p></li>
+          <li><h3>Email has now fallen further than last year.</h3>
+            <p>Email GA is down <b>35.6%</b> ($357K vs $554K). Through Dec 20 that matched last year's drop, so it looked like the November peak wearing off. Christmas week changed that: Email averaged <b>$11.3K a day</b> on Dec 21 to 27, 37% below the week before, while last year it held level that same week. Over Dec 1 to 27 last year, Email fell only 25.4%. It is still 29% above Dec 1 to 27 last year, and Dec 14 to 16 ($23K to $27K a day) show what it can do. Worth checking whether sends were cut or paused over Christmas.</p></li>
+          <li><h3>Payments (through Dec 20 only): each $1 of spend still brings back about $1.55.</h3>
+            <p>On Dec 1 to 20 vs Nov 1 to 20, payments are down <b>21.2%</b> ($8.15M vs $10.34M) and ad spend <b>21.9%</b>, so each $1 of spend brought back <b>$1.55</b> (was $1.54). Against the same days last year, payments are up 31.8% but spend is up 50.2%, so what is left after ad spend grew only 8.0%, and the return per $1 fell from $1.77 to $1.55. It was about $1.90 in January and February. GA Total per $1 of spend is also flat ($0.98 for Dec 1 to 27 vs $1.00 for Nov 1 to 27), so the smaller December budget has not made the remaining spend work harder.</p></li>
         </ol>
       </section>
       <section class="card" style="margin-bottom:16px">
         <h2>Summary table</h2>
-        <p class="note">Dec 1 to 20 vs Nov 1 to 20. C100 by brand is left out: the C100 tab wasn't included with this update, and PnL Summary's C100 KA and C100 SKS columns are empty.</p>
+        <p class="note">Dec 1 to 27 vs Nov 1 to 27. C100 by brand is left out: the C100 tab wasn't included with this update, and PnL Summary's C100 KA and C100 SKS columns are empty.</p>
         <div class="scroll"><table class="static" id="rev-table"></table></div>
       </section>
       <section class="card" style="margin-bottom:16px">
-        <h2>Payments and ad spend (Dec 1 to 16 only)</h2>
-        <p class="note">Dec 1 to 16 vs Nov 1 to 16: the sheet has no payments, GA total or full spend after Dec 16 yet. Payments revenue is the sheet's TOTAL REV (Stripe + Braintree/PayPal).</p>
+        <h2>Payments and ad spend (Dec 1 to 20 only)</h2>
+        <p class="note">Dec 1 to 20 vs Nov 1 to 20: payments are only filled in through Dec 23, Dec 21 looks half loaded, and Dec 24 to 27 are blank (see the checks). Payments revenue is the sheet's TOTAL REV (Stripe + Braintree/PayPal). Ad spend here covers the same 20 days.</p>
         <div class="scroll"><table class="static" id="rev-money"></table></div>
       </section>
       <section class="card" style="margin-bottom:16px">
         <h2>Facebook and Google: ad spend vs GA revenue</h2>
-        <p class="note">Dec 1 to 16 vs Nov 1 to 16, the dates spend is filled in for. Ad spend adds up PnL Summary's spend columns by platform: every Facebook line (TNT, Hayes, Skyhouse, Michael, Sarah and so on) and every Google and YouTube line. Each platform's GA revenue moved with its own budget.</p>
+        <p class="note">Dec 1 to 27 vs Nov 1 to 27. Ad spend adds up PnL Summary's spend columns by platform: every Facebook line (TNT, Hayes, Skyhouse, Michael, Sarah and so on) and every Google and YouTube line. The per $1 rows divide each platform's GA revenue by its own spend. Facebook's revenue fell with its budget, so its return per $1 held; Google's budget barely moved, but its return per $1 slipped.</p>
         <div class="scroll"><table class="static" id="rev-platforms"></table></div>
       </section>
       <section class="card" style="margin-bottom:16px">
         <h2>Akka: ad spend vs revenue</h2>
-        <p class="note">Dec 1 to 13 vs Nov 1 to 13: in the latest paste every December Akka Rev cell repeats GA Total Rev, so Dec 1 to 13 revenue comes from the Dec 14 paste, the last one where it looked right. Spend is from the latest paste. All Akka spend adds up every Akka spend column in PnL Summary (TNT Akka FB and Akka Google, Skyhouse, Michael, Sarah, Akka Perform media, ROI Akka Taboola and so on). Akka revenue is PnL Summary's Akka Rev, all channels. The last row is the sheet's own ROAS column, which divides Akka Rev by TNT Akka FB and Akka Google only.</p>
+        <p class="note">Dec 1 to 27 vs Nov 1 to 27. The Akka Rev column is fixed in this paste, so the table now uses the same dates as the GA channels. Akka spend was cut harder than the rest (-42% vs -17% for all ad spend) and Skyhouse was halved, but Akka revenue fell less than its spend, so each Akka dollar brought back more. All Akka spend adds up every Akka spend column in PnL Summary (TNT Akka FB and Akka Google, Skyhouse, Michael, Sarah, Akka Perform media, ROI Akka Taboola and so on). Akka revenue is PnL Summary's Akka Rev, all channels. The last row is the sheet's own ROAS column, which divides Akka Rev by TNT Akka FB and Akka Google only.</p>
         <div class="scroll"><table class="static" id="akka-table"></table></div>
       </section>
       <section class="card report">
         <h2>Checks before sharing widely</h2>
         <ol>
-          <li><b>Re-pull GA for Dec 20.</b> That day, Google + Facebook + Email add up to only 34% of Shopify sales, vs 47% to 59% on every other December day, while Shopify itself ($414,792) looks like a normal Sunday. Google ($35,189) and Email ($5,999) are less than half the Sunday before. At a normal ratio, Dec 20 would carry about $90K more, and the three channels would be down about 25% instead of 26.5%.</li>
-          <li><b>Fill in payments, GA total and spend for Dec 17 to 20.</b> Dec 17 has only $91,937 of Stripe and no Braintree, Dec 18 to 20 have no payments and only Skyhouse spend, and GA Total Rev is blank from Dec 17. Until then, the money tables stay on Dec 1 to 16. Don't read the MTD Dec row in the meantime: it adds up different dates in different columns, so it shows Media ROI 1.49 and Gross Profit $2,194,873, where Dec 1 to 16 is 1.55 and $2,347,266. On the spend side, it is still labelled "MTD Nov 2026".</li>
-          <li><b>Fix the Akka Rev column in PnL Summary.</b> From Dec 1 to 16 it repeats GA Total Rev, so the sheet's Akka ROAS reads 10 to 16 and the MTD Dec row shows Akka Rev $5,002,786 and ROAS 14.16. The Akka table stays on Dec 1 to 13 until it is fixed. The ROAS column also leaves out <b>$171K</b> (38%) of Dec 1 to 13 Akka spend, Skyhouse included.</li>
-          <li><b>Find out what changed in Shopify.</b> It was revised up on every day from Nov 1 to Dec 13 (+$513K or +3.8% for November, +$225K or +4.5% for Dec 1 to 13). This report uses Shopify only for the Dec 20 check above, but Payments - CRM moved with it: Dec 3 is now -14%, and Nov 18's cell still looks typed over.</li>
-          <li><b>Ask what is behind C100's run since Dec 8</b> (a promotion, a new offer, or orders posted late?), so the team knows whether it will last.</li>
+          <li><b>Fill in payments for Dec 21 to 27.</b> Dec 21 has only $104,149 of Stripe, about a third of a normal day (Stripe ran $289K to $371K on the other days from Dec 14 to 23), so Payments - CRM reads -$201,729 and the sanity check -130%. Dec 24 to 27 have no payments at all, while Shopify shows $1.80M for those four days. Until then, the payments table stays on Dec 1 to 20.</li>
+          <li><b>Don't read the MTD Dec row yet.</b> It sets payments through Dec 23 (with Dec 21 half loaded) against spend through Dec 27, so it shows Media ROI 1.26 and Gross Profit $1,854,105, where Dec 1 to 20 is 1.55 and $2,908,060. Its GA columns also include Dec 28, which is only partly in ($26,478 for the three channels, no C100 or spend yet). On the spend side, the row is still labelled "MTD Nov 2026".</li>
+          <li><b>Confirm which Shopify numbers are right.</b> The Dec 21 paste had revised Shopify up on every day from Nov 1 to Dec 13. This paste undoes that exactly: November is back to $13,385,032 and Dec 1 to 13 to $4,970,192, the Dec 14 paste's numbers. This report uses Shopify only as a cross-check, but Payments - CRM moves with it.</li>
+          <li><b>Akka Rev is fixed; the sheet's Akka ROAS still leaves spend out.</b> The MTD Dec row now shows Akka Rev $1,323,205 and ROAS 2.39, which match this report. That ROAS column still leaves out <b>$276K</b> (33%) of December Akka spend, Skyhouse included, so it reads 2.39 where all Akka spend gives $1.59 per $1.</li>
+          <li><b>Ask what is behind the Dec 26 to 27 push</b> (a post-Christmas sale, a planned budget step-up?), how long it runs, and why Google's share of it returned only $0.70 per $1, so the rest of the month can lean toward Facebook if that holds.</li>
         </ol>
       </section>
     </div>
@@ -1636,26 +1638,26 @@
   // ---------- MTD Revenue Report ----------
   // A one-off report typed in by hand from the Konscious PnL workbook: GA4 revenue, C100, payments and the spend
   // columns are not on the dashboard sheet. Changes, shares, per-day rates and totals are worked out from these
-  // numbers. The text in #view-revenue is written for them, so update both together. GA channels and C100 lead; the
-  // money side (payments, spend, GA total) and Akka have their own dates, as the sheet fills them in later.
+  // numbers. The text in #view-revenue is written for them, so update both together. GA channels and C100 lead; payments
+  // have their own dates, as the sheet fills them in later.
   var REVENUE = {
-    // GA channels and C100 run through Dec 20, the last day the sheet has them. Payments, spend and GA total stop at
-    // Dec 16, so they sit in money with their own dates.
-    windows: ['Nov 1 to 20', 'Dec 1 to 20'],
+    // GA channels, C100, spend, GA total and Akka run through Dec 27, the last full day in the sheet. Payments stop at
+    // Dec 23 (Dec 21 half loaded), so they sit in money with their own dates.
+    windows: ['Nov 1 to 27', 'Dec 1 to 27'],
     months: ['Nov', 'Dec'],
     // PnL Summary tab, added up from the daily rows: Google GA, Facebook GA, Email GA.
-    channels: [['Google', 1881112, 1641074], ['Facebook', 3487046, 2345214], ['Email', 427184, 273107]],
+    channels: [['Google', 2478930, 2258499], ['Facebook', 4330202, 3370172], ['Email', 553991, 357045]],
     // PnL Summary tab: C100 TOTAL. c100Brands: the C100 tab per brand, [name, last, this], when it is pasted in too
     // (their sum must equal c100); null hides the C100 by brand card.
-    c100: [791669, 880506],
+    c100: [1029238, 1087175],
     c100Brands: null,
     // Each day of both months, for the charts: Google + Facebook + Email GA, and C100.
     daily: {
-      now: { label: 'Dec 1 to 20', month: 'Dec',
+      now: { label: 'Dec 1 to 27', month: 'Dec',
         ga: [183717, 182033, 199903, 207347, 256633, 253982, 234614, 227961, 239703, 198328, 204593, 233917, 248250, 210743, 228606,
-          219381, 192443, 178974, 217583, 140684],
-        c100: [45716, 40142, 47606, 39462, 40007, 14093, 20558, 54535, 60050, 84740, 54545, 31071, 33183, 49685, 68627, 37571, 46375,
-          47782, 44849, 19909] },
+          219381, 192443, 178974, 218397, 244219, 206148, 198526, 179987, 202547, 164407, 321394, 348963],
+        c100: [45716, 40142, 47606, 39462, 40007, 12138, 20558, 54535, 60050, 84740, 58768, 31801, 33183, 49685, 68627, 37571, 47049,
+          47886, 45538, 23689, 43054, 39872, 41274, 18848, 2252, 30638, 22486] },
       prev: { label: 'Nov 1 to 30', month: 'Nov',
         ga: [434782, 340740, 245118, 239379, 250813, 241341, 277067, 308358, 262488, 256591, 306045, 291497, 282862, 344999, 336250,
           310629, 278521, 259483, 273754, 254625, 328519, 271049, 215118, 189413, 203035, 175532, 185115, 195678, 201390, 203207],
@@ -1665,37 +1667,40 @@
     // Stretches: totals added up from the daily rows, and day counts; the table shows each as a daily average.
     // Rows: [name, totals, good, cell class].
     periods: {
-      labels: ['Nov 1 to 22', 'Nov 23 to 30', 'Dec 1 to 6', 'Dec 7 to 13', 'Dec 14 to 20'],
-      days: [22, 8, 6, 7, 7],
-      rows: [['Google + Facebook + Email', [6394910, 1568488, 1283615, 1587366, 1388414], true],
-        ['Google', [2082833, 634120, 526139, 623599, 491336], true, 'indent'],
-        ['Facebook', [3822909, 840337, 699440, 868886, 776888], true, 'indent'],
-        ['Email', [489168, 94031, 58036, 94881, 120190], true, 'indent'],
-        ['C100', [828898, 324007, 227026, 338682, 314798], true]]
+      labels: ['Nov 1 to 22', 'Nov 23 to 30', 'Dec 1 to 6', 'Dec 7 to 13', 'Dec 14 to 20', 'Dec 21 to 25', 'Dec 26 to 27'],
+      days: [22, 8, 6, 7, 7, 5, 2],
+      rows: [['Google + Facebook + Email', [6394910, 1568488, 1283615, 1587366, 1492763, 951615, 670357], true],
+        ['Google', [2082833, 634120, 526139, 623599, 531588, 364946, 212227], true, 'indent'],
+        ['Facebook', [3822909, 840337, 699440, 868886, 836149, 532649, 433048], true, 'indent'],
+        ['Email', [489168, 94031, 58036, 94881, 125026, 54020, 25082], true, 'indent'],
+        ['C100', [828898, 324007, 225071, 343635, 320045, 145300, 53124], true]]
     },
-    // Payments, spend and GA total, only through Dec 16 for now: TOTAL REV (Stripe + Braintree/PayPal), TOTAL SPEND
-    // (every spend column), GA Total Rev, spend by platform (every Facebook line, every Google and YouTube line) and
-    // Facebook and Google GA over the same dates.
+    // Payments, only through Dec 20 for now: TOTAL REV (Stripe + Braintree/PayPal) and TOTAL SPEND (every spend
+    // column) over the same dates.
     money: {
-      windows: ['Nov 1 to 16', 'Dec 1 to 16'],
-      payments: [8408557, 6599942],
-      spend: [5481731, 4252676],
-      total: [5511826, 4131570],
-      fbSpend: [3423173, 2309991],
-      googleSpend: [1769610, 1717429],
-      fbGa: [2917632, 1907433],
-      googleGa: [1502186, 1394473]
+      windows: ['Nov 1 to 20', 'Dec 1 to 20'],
+      payments: [10339645, 8149223],
+      spend: [6711262, 5241163]
+    },
+    // Spend by platform (every Facebook line, every Google and YouTube line), TOTAL SPEND, each platform's GA revenue
+    // and GA Total Rev, over the same dates as the GA channels.
+    platforms: {
+      windows: ['Nov 1 to 27', 'Dec 1 to 27'],
+      spend: [8650734, 7197943],
+      total: [8617758, 7037952],
+      fbSpend: [5270506, 4009730],
+      googleSpend: [2930990, 2807740],
+      fbGa: [4330202, 3370172],
+      googleGa: [2478930, 2258499]
     },
     // PnL Summary tab. skyhouse: Skyhouse Akka FB. spend: every Akka spend column. revenue: Akka Rev (all channels).
-    // sheetSpend: TNT Akka FB + Akka Google, the only spend the sheet's own Akka ROAS column divides by. Its own
-    // windows: this update keeps it on Dec 1 to 13, because the December Akka Rev cells in the Dec 21 paste repeat
-    // GA Total Rev; Dec 1 to 13 revenue is from the Dec 14 paste, spend from the Dec 21 paste.
+    // sheetSpend: TNT Akka FB + Akka Google, the only spend the sheet's own Akka ROAS column divides by.
     akka: {
-      windows: ['Nov 1 to 13', 'Dec 1 to 13'],
-      skyhouse: [268166, 141823],
-      spend: [829847, 452091],
-      revenue: [1196785, 692958],
-      sheetSpend: [443747, 280809]
+      windows: ['Nov 1 to 27', 'Dec 1 to 27'],
+      skyhouse: [440983, 216246],
+      spend: [1432705, 830136],
+      revenue: [2141112, 1323207],
+      sheetSpend: [800713, 554610]
     }
   };
   function signed(f, v) { return (v > 0 ? '+' : '') + f(v); }
@@ -1755,9 +1760,9 @@
     var sum = function (a) { return a.reduce(function (s, v) { return s + v; }, 0); };
     var info = { nowLbl: d.now.label, prevLbl: d.prev.label, period: 'daily' };
     [{ id: 'rev-chart-ga', key: 'ga', label: 'Google + Facebook + Email GA a day', good: true,
-       note: 'GA4 revenue from the three channels, each day of the month. Dec 20 looks only partly loaded (see the checks). Black Friday was Nov 27 and Cyber Monday Nov 30.' },
+       note: 'GA4 revenue from the three channels, each day of the month. Christmas Day was December’s low point; Dec 27, after a big spend push, was the best day since Nov 1. Black Friday was Nov 27 and Cyber Monday Nov 30.' },
      { id: 'rev-chart-c100', key: 'c100', label: 'C100 a day', good: true,
-       note: 'PnL Summary’s C100 TOTAL, each day of the month. Sundays usually run low for C100.' }
+       note: 'PnL Summary’s C100 TOTAL, each day of the month. Sundays usually run low for C100, and Christmas Day ($2.3K) was its lowest day of the year.' }
     ].forEach(function (c) {
       var now = d.now[c.key], same = d.prev[c.key].slice(0, now.length), el = document.getElementById(c.id);
       el.innerHTML = '<div class="big">' + fmtMoney(sum(now) / now.length) + '</div><div class="kpi-label">' + c.label + ', ' + d.now.label + '</div>' +
@@ -1772,9 +1777,9 @@
   }
 
   function renderRevenue() {
-    var R = REVENUE, w = R.windows, M = R.money, A = R.akka;
-    document.getElementById('period').textContent = 'Month to date: ' + w[1] + ' vs ' + w[0] + ' for GA channels and C100; ' +
-      M.windows[1] + ' vs ' + M.windows[0] + ' for payments and ad spend. Typed in from the Konscious PnL workbook, not read from the dashboard sheet.';
+    var R = REVENUE, w = R.windows, M = R.money, F = R.platforms, A = R.akka;
+    document.getElementById('period').textContent = 'Month to date: ' + w[1] + ' vs ' + w[0] + ' for GA channels, C100, ad spend and Akka; ' +
+      M.windows[1] + ' vs ' + M.windows[0] + ' for payments. Typed in from the Konscious PnL workbook, not read from the dashboard sheet.';
     var chg = function (v) { return v[1] - v[0]; }, pct = function (v) { return v[0] ? v[1] / v[0] - 1 : null; };
     var both = function (f) { return [f(0), f(1)]; };
     var sumOf = function (list) { return both(function (i) { return list.reduce(function (s, c) { return s + c[i + 1]; }, 0); }); };
@@ -1842,24 +1847,30 @@
         { name: 'C100', v: c100, fmt: fmtMoney, good: true }])
       .concat(brands.map(function (b) { return { name: b.name, v: b.v, fmt: fmtMoney, good: true, cls: 'indent' }; })));
 
-    // Money side, on its own dates: payments, spend, payments per $1 and what is left, and GA total.
+    // Payments, on their own dates: payments, spend, payments per $1 and what is left.
     var perDollar = both(function (i) { return M.payments[i] / M.spend[i]; });
     revTable(document.getElementById('rev-money'), M.windows, [
       { name: 'Payments revenue (Stripe + Braintree/PayPal)', v: M.payments, fmt: fmtMoney, good: true },
       { name: 'All ad spend', v: M.spend, fmt: fmtMoney, good: null },
       { name: 'Payments per $1 of ad spend (the sheet’s Media ROI)', v: perDollar, fmt: fmtPerDollar, good: true },
-      { name: 'Payments minus ad spend (the sheet’s Gross Profit)', v: both(function (i) { return M.payments[i] - M.spend[i]; }), fmt: fmtMoney, good: true, row: 'subtotal' },
-      { name: 'GA Total Revenue', v: M.total, fmt: fmtMoney, good: true }
+      { name: 'Payments minus ad spend (the sheet’s Gross Profit)', v: both(function (i) { return M.payments[i] - M.spend[i]; }), fmt: fmtMoney, good: true, row: 'subtotal' }
     ]);
 
-    // Facebook and Google: each platform's ad spend next to its GA revenue; other spend is the rest of TOTAL SPEND.
-    revTable(document.getElementById('rev-platforms'), M.windows, [
-      { name: 'Facebook ad spend', v: M.fbSpend, fmt: fmtMoney, good: null },
-      { name: 'Facebook GA revenue', v: M.fbGa, fmt: fmtMoney, good: true, cls: 'indent' },
-      { name: 'Google ad spend', v: M.googleSpend, fmt: fmtMoney, good: null },
-      { name: 'Google GA revenue', v: M.googleGa, fmt: fmtMoney, good: true, cls: 'indent' },
-      { name: 'Other ad spend (TikTok, Taboola, Bing, AppLovin, TV, radio...)', v: both(function (i) { return M.spend[i] - M.fbSpend[i] - M.googleSpend[i]; }),
-        fmt: fmtMoney, good: null, row: 'subtotal' }
+    // Facebook and Google: each platform's ad spend, its GA revenue and that revenue per $1 of its own spend; other
+    // spend is the rest of TOTAL SPEND; then GA total over all of it.
+    var per = function (rev, sp) { return both(function (i) { return rev[i] / sp[i]; }); };
+    revTable(document.getElementById('rev-platforms'), F.windows, [
+      { name: 'Facebook ad spend', v: F.fbSpend, fmt: fmtMoney, good: null },
+      { name: 'Facebook GA revenue', v: F.fbGa, fmt: fmtMoney, good: true, cls: 'indent' },
+      { name: 'Facebook GA per $1 of Facebook spend', v: per(F.fbGa, F.fbSpend), fmt: fmtPerDollar, good: true, cls: 'indent' },
+      { name: 'Google ad spend', v: F.googleSpend, fmt: fmtMoney, good: null },
+      { name: 'Google GA revenue', v: F.googleGa, fmt: fmtMoney, good: true, cls: 'indent' },
+      { name: 'Google GA per $1 of Google spend', v: per(F.googleGa, F.googleSpend), fmt: fmtPerDollar, good: true, cls: 'indent' },
+      { name: 'Other ad spend (TikTok, Taboola, Bing, AppLovin, TV, radio...)', v: both(function (i) { return F.spend[i] - F.fbSpend[i] - F.googleSpend[i]; }),
+        fmt: fmtMoney, good: null },
+      { name: 'All ad spend', v: F.spend, fmt: fmtMoney, good: null, row: 'subtotal' },
+      { name: 'GA Total Revenue', v: F.total, fmt: fmtMoney, good: true },
+      { name: 'GA Total per $1 of all ad spend', v: per(F.total, F.spend), fmt: fmtPerDollar, good: true }
     ]);
 
     // Akka: Skyhouse and the rest of Akka spend, all Akka spend, Akka revenue, the return per $1 on all of it, and the
